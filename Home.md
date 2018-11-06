@@ -3,6 +3,7 @@
 + [Quickstart guide](#quickstart-guide)
 + [Opening a video](#opening-a-video)
 + [Timing the run: RTA](#rta)
++ [Timing the run: Loadless](#loadless)
 ## What is it?
 Speedrunning is the hobby of playing video games with the goal of finishing them as fast as possible. In order to make competition healthy, communities agree on timing standards, one of which is RTA (real time attack), where players rely on a timer external to the game they are playing. This method, however, implies that timing errors such as framerate drops and loading times will be introduced to the final time, giving an advantage to players with better hardware. Out of the two, loading times can be relatively easily accounted for, and, depending on the level of competition and the variance of loading times among different systems, the need for what is called loadless timing might become imperative.
 
@@ -19,4 +20,14 @@ You have the option to open a local video file or download a YouTube video. Star
 + If the downloaded video is of .webm format, it will not work, as it is not supported by the WPF MediaElement class used to play the videos. You will have to convert it to another format such as .mp4 and load it again.
 ## Timing the run
 ### RTA
-Getting the RTA time is as simple as marking the first and last frame of the run, as agreed upon by your speedrunning community. Navigate the video using the slider, click the `<` and `>` buttons to advance by one frame, or shift-click them to advance by one second. Clicking the buttons will pause the video. Clicking `Mark S` will mark the currently visible frame as the first frame of the run. Clicking `Mark E` will mark the frame prior to the currently visible one as the last frame of the run. Thus, for a hypothetical one-frame run, you would click `Mark S`, `>`, `Mark E`. If left unmarked, the frames will default to first and last frame of the video.
+Getting the RTA time is as simple as marking the first and last frame of the run, as agreed upon by your speedrunning community. Navigate the video using the slider, click the `<` and `>` buttons to advance by one frame, or shift-click them to advance by one second. Clicking the buttons will pause the video. Clicking `Mark S` will mark the currently visible frame as the first frame of the run. Clicking `Mark E` will mark the frame prior to the currently visible one as the last frame of the run. With each click, the RTA time gets updated and reported. Thus, for a hypothetical one-frame run, you would click `Mark S`, `>`, `Mark E`. If left unmarked, the run will remain as the first through last frame of the video.
+### Loadless
+The tool detects loading frames by sifting through every frame of the run and comparing them against a template frame given by the user.
+
+In order to eliminate the errors introduced by outside elements such as stream overlays or the inconsistencies of dynamic loading screens, you are given the option to confine all operations within a subregion of the video frame by using the selection box. To make a selection, drag the handles of the box or click and drag inside it to move it, navigate the video to a loading screen and click `Frame`. The currently visible frame becomes the template, and appears in the bottom right corner of the window.
+
+At this point, the algorithm calibrates itself by comparing the template to the pair of frames ±3 steps ahead and behind the current frame. **It is assumed that those frames are loading frames as well.** Each comparison returns an error value (as per OpenCV's [CV_TM_SQDIFF](https://docs.opencv.org/2.4/modules/imgproc/doc/object_detection.html?highlight=matchtemplate#matchtemplate)), and the higher error, multiplied by 1000, becomes the threshold to be used for the counting operation that starts when you click `Count`.
+
+The counting workload, i.e. all frames between start and end of the run, get split up in a number of chunks equal to your system's logical processor count (the number of CPU "cores" that appear in your task manager), and start getting processed in parallel, making full use of your CPU. During this process, each frame gets compared against the template and is counted as a loading frame if the error value is smaller than the threshold.
+
+Throughout the process, each video frame, as well as the template, gets scaled down to around 10000 pixels in order to speed up the processing. Hence, the computation time scales primarily with frame count (duration * framerate) of the run, and to a lesser extent with video resolution, but not with the size of the selection.
