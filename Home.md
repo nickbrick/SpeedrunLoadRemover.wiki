@@ -2,8 +2,11 @@
 + [What is it?](#what-is-it)
 + [Quickstart guide](#quickstart-guide)
 + [Opening a video](#opening-a-video)
-+ [Timing the run: RTA](#rta)
-+ [Timing the run: Loadless](#loadless)
++ [Timing the run](#timing-the-run)
+  + [RTA](#rta)
+  + [Loadless](#loadless)
+  + [What makes a good subregion?](#what-makes-a-good-subregion)
++ [Contributions](#contributions)
 ## What is it?
 Speedrunning is the hobby of playing video games with the goal of finishing them as fast as possible. In order to make competition healthy, communities agree on timing standards, one of which is RTA (real time attack), where players rely on a timer external to the game they are playing. This method, however, implies that timing errors such as framerate drops and loading times will be introduced to the final time, giving an advantage to players with better hardware. Out of the two, loading times can be relatively easily accounted for, and, depending on the level of competition and the variance of loading times among different systems, the need for what is called loadless timing might become imperative.
 
@@ -31,3 +34,9 @@ At this point, the algorithm calibrates itself by comparing the template to the 
 The counting workload, i.e. all frames between start and end of the run, get split up in a number of chunks equal to your system's logical processor count (the number of CPU "cores" that appear in your task manager), and start getting processed in parallel, making full use of your CPU. During this process, each frame gets compared against the template and is counted as a loading frame if the error value is smaller than the threshold.
 
 Throughout the process, each video frame, as well as the template, gets scaled down to around 10000 pixels in order to speed up the processing. Hence, the computation time scales primarily with frame count (duration * framerate) of the run, and to a lesser extent with video resolution, but not with the size of the selection.
+
+After the work is completed, you are presented with the loadless time, and some other information. To help you verify the accuracy of the result, the `Match` light next to the template will light up when the currently visible frame in the player was matched as a loading frame during the last counting process.
+### What makes a good subregion?
+Try to select the largest region that is as static as possible. If you select a relatively dark region, then black screens and fadeouts might be mistakenly counted as loading frames. As the calibration algorithm isn't very robust, you might find the tool matching zero or all frames as loading frames. In that case, try moving your selection slightly or grabbing a different frame. Please take some time to experiment on a short run to find a configuration that works best for that game, and sorry for the inconvenience.
+## Contributions
+Feel free to contribute to this project in any way. If you are super hot about seeing it improve but have no skills to improve it, you can contribute money to my [paypal](https://paypal.me/NIKOLAOSKAMZELAS) as a way to motivate me. Thank you.
