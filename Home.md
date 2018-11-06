@@ -7,6 +7,7 @@
   + [Loadless](#loadless)
   + [What makes a good subregion?](#what-makes-a-good-subregion) 👈 
 + [Contributions](#contributions)
++ [Credits](#credits)
 ## What is it?
 Speedrunning is the hobby of playing video games with the goal of finishing them as fast as possible. In order to make competition healthy, communities agree on timing standards, one of which is RTA (real time attack), where players rely on a timer external to the game they are playing. This method, however, implies that timing errors such as framerate drops and loading times will be introduced to the final time, giving an advantage to players with better hardware. Out of the two, loading times can be relatively easily accounted for, and, depending on the level of competition and the variance of loading times among different systems, the need for what is called loadless timing might become imperative.
 
@@ -40,3 +41,10 @@ After the work is completed, you are presented with the loadless time, and some 
 Try to select the largest region that is as static as possible. If you select a relatively dark region, then black screens and fadeouts might be mistakenly counted as loading frames. As the calibration algorithm isn't very robust, you might find the tool matching zero or all frames as loading frames. In that case, try moving your selection slightly or grabbing a different frame. Please take some time to experiment on a short run to find a configuration that works best for that game, and sorry for the inconvenience.
 ## Contributions
 Feel free to contribute to this project in any way. If you are super hot about seeing it improve but have no skills to improve it, you can contribute money to my [PayPal](https://paypal.me/NIKOLAOSKAMZELAS) as a way of motivating me. Thank you. ❤️ 
+## Credits
++ Testing, support, rubberducking by [7thAce](http://www.twitch.tv/7thace)
++ [Emgu CV](http://www.emgu.com)
++ [libvideo](http://github.com/i3arnon/libvideo) by Bar Arnon
++ [YoutubeExplode](https://github.com/Tyrrrz/YoutubeExplode) by Alexey Golub
++ [FormattedSlider](http://joshsmithonwpf.wordpress.com/2007/09/14/modifying-the-auto-tooltip-of-a-slider/) by Josh Smith
++ [ProgressStream](http://mel-green.com/2010/01/progressstream/) by Mel Green
